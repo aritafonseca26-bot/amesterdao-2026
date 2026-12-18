@@ -328,6 +328,7 @@ const P = {
   siren:{n:"The Siren",cat:"comer",ll:[52.3690,4.8925],d:"Seg 21 · 20:30 (marcado). Rokin 83, cozinha mediterrânica.",q:"The Siren Rokin 83"},
   tussauds:{n:"Madame Tussauds",cat:"ver",ll:[52.3727,4.8930],d:"Sáb 19 · 18:45 (marcado). Na Praça Dam.",q:"Madame Tussauds Amsterdam"},
   piazza:{n:"La Piazza",cat:"comer",ll:[52.3734,4.8907],d:"Sáb 19 · jantar marcado. Italiano junto à Praça Dam (Paleisstraat).",q:"La Piazza Paleisstraat Amsterdam"},
+  mcd:{n:"McDonald's Muntplein",cat:"comer",ll:[52.3670,4.8933],d:"Sáb 19 · almoço rápido, ao lado do hotel.",q:"McDonald's Muntplein Amsterdam"},
   seafood:{n:"The Seafood Bar",cat:"comer",ll:[52.3683,4.8885],d:"Peixe e marisco no Spui. €€€",q:"The Seafood Bar Spui"},
   /* doces */
   winkel:{n:"Winkel 43",cat:"doce",ll:[52.3790,4.8858],d:"A tarte de maçã mais famosa de Amesterdão (com natas!).",q:"Winkel 43 Amsterdam"},
@@ -345,7 +346,7 @@ const DAYS = [
   {t:"09:25",h:9.25,end:13.2,ti:"Voo Porto → Amesterdão",d:"Chegada às 13:10 (hora local). Hora de Portugal +1h.",c:"base",fixed:1},
   {t:"13:45",h:13.75,end:14.75,ti:"Comboio + metro para o hotel",d:"Schiphol → Centraal (15 min), metro 52 → Rokin. Pagar com cartão/telemóvel.",c:"base",p:["schiphol","centraal"]},
   {t:"14:45",h:14.75,end:15.25,ti:"Check-in no NH Collection Flower Market",d:"Deixar malas e respirar.",c:"base",p:["hotel"]},
-  {t:"15:15",h:15.25,end:16,ti:"Almoço tardio (rápido)",d:"Escolham um:",c:"comer",opts:["vleminckx","jaren","stapele"]},
+  {t:"15:15",h:15.25,end:16,ti:"🍔 Almoço no McDonald's",d:"Rápido e mesmo ao lado do hotel, para começar a passear logo a seguir.",c:"comer",p:["mcd"]},
   {t:"16:00",h:16,end:18.5,ti:"Primeiro passeio: flores, Begijnhof e Dam",d:"Bloemenmarkt (à porta do hotel) → Begijnhof (fecha às 17h) → Kalverstraat → Praça Dam com a árvore de Natal. Acabar na Dam às 18:30.",c:"ver",p:["bloemen","begijnhof","dam"]},
   {t:"18:45",h:18.75,end:20.1,ti:"🎟️ Madame Tussauds",d:"MARCADO. Fica na própria Praça Dam. Visita de ~1h a 1h15.",c:"ver",p:["tussauds"],fixed:1},
   {t:"20:15",h:20.25,end:22,ti:"🍽️ Jantar no La Piazza",d:"MARCADO. Italiano a 2 min a pé do Madame Tussauds. Depois, 10 min a pé até ao hotel.",c:"comer",p:["piazza"],fixed:1}
