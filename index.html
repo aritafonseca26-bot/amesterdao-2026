@@ -330,6 +330,7 @@ const P = {
   tussauds:{n:"Madame Tussauds",cat:"ver",ll:[52.3727,4.8930],d:"Sáb 19 · 18:45 (marcado). Na Praça Dam.",q:"Madame Tussauds Amsterdam"},
   xmas:{n:"Christmas Village (Museumplein)",cat:"doce",ll:[52.3577,4.8826],d:"Mercado de Natal, 3–27 dez, 12h–21h, entrada grátis. Confirmar horários.",q:"Christmas Village Museumplein Amsterdam",e:"🎄"},
   vanrijn:{n:"Chez van Rijn",cat:"comer",ll:[52.3663,4.8968],d:"Dom 20 · 20:30 (marcado). Rembrandtplein 17.",q:"Chez van Rijn Rembrandtplein 17"},
+  joe:{n:"Joe & The Juice",cat:"comer",ll:[52.3585,4.8790],d:"Seg 21 · almoço às 12h. Van Baerlestraat 40, junto ao Vondelpark.",q:"Joe & The Juice Van Baerlestraat 40"},
   piazza:{n:"La Piazza",cat:"comer",ll:[52.3734,4.8907],d:"Sáb 19 · jantar marcado. Italiano junto à Praça Dam (Paleisstraat).",q:"La Piazza Paleisstraat Amsterdam"},
   mcd:{n:"McDonald's Muntplein",cat:"comer",ll:[52.3670,4.8933],d:"Sáb 19 · almoço rápido, ao lado do hotel.",q:"McDonald's Muntplein Amsterdam"},
   seafood:{n:"The Seafood Bar",cat:"comer",ll:[52.3683,4.8885],d:"Peixe e marisco no Spui. €€€",q:"The Seafood Bar Spui"},
@@ -364,11 +365,11 @@ const DAYS = [
   {t:"20:30",h:20.5,end:22.25,ti:"🍽️ Jantar no Chez van Rijn",d:"MARCADO. Na Rembrandtplein, a 5 min a pé do hotel.",c:"comer",p:["vanrijn"],fixed:1},
   {t:"22:30",h:22.5,end:24,ti:"🍫 Momento brownie (quem quiser)",d:"Coffeeshop perto do hotel. Ver as regras de ouro mais abaixo. Os outros: chocolate quente e passeio na Rembrandtplein.",c:"brownie",p:["dampkring","rembrandt"],fixed:1}
  ]},
- {id:"d3",date:"2026-12-21",short:"Seg 21",title:"Segunda · Vondelpark, Jordaan e Anne Frank",sub:"Vondelpark de manhã, mercado e Jordaan, Anne Frank ao fim da tarde e jantar no The Siren.",ev:[
+ {id:"d3",date:"2026-12-21",short:"Seg 21",title:"Segunda · Vondelpark, Jordaan e Anne Frank",sub:"Vondelpark e almoço cedo, mercado e Jordaan, Anne Frank ao fim da tarde e jantar no The Siren.",ev:[
   {t:"09:00",h:9,end:9.9,ti:"Pequeno-almoço no hotel",d:"Hoje dá para ir com calma. Sair por volta das 9:55.",c:"base",p:["hotel"]},
   {t:"10:15",h:10.25,end:11.9,ti:"🌳 Passeio no Vondelpark",d:"20 min a pé do hotel (ou tram 2/12). Passear pelos lagos e pontes e parar para um café ou chocolate quente no Blauwe Theehuis, a casa de chá redonda no meio do parque.",c:"ver",p:["vondel"]},
-  {t:"12:00",h:12,end:12.75,ti:"De Pijp e Mercado Albert Cuyp",d:"20 min a pé do Vondelpark (ou tram). Comer um stroopwafel quente feito na hora, queijos, bancas de tudo.",c:"compras",p:["cuyp"]},
-  {t:"12:45",h:12.75,end:13.75,ti:"Almoço em De Pijp",d:"Escolham:",c:"comer",opts:["bakers","cuyp"]},
+  {t:"12:00",h:12,end:12.9,ti:"🥪 Almoço no Joe & The Juice",d:"Van Baerlestraat 40, mesmo à saída do Vondelpark. Quem não gostar tem muitos cafés à volta.",c:"comer",p:["joe"]},
+  {t:"13:00",h:13,end:13.9,ti:"De Pijp e Mercado Albert Cuyp",d:"20 min a pé (ou tram). Stroopwafel quente feito na hora para sobremesa, queijos, bancas de tudo.",c:"compras",p:["cuyp"]},
   {t:"14:15",h:14.25,end:15.5,ti:"Ferry para Noord + A'DAM Lookout",d:"Ferry grátis atrás da Centraal (5 min). Vista de 360° e o baloiço sobre o vazio para os corajosos.",c:"ver",p:["centraal","lookout"]},
   {t:"15:45",h:15.75,end:17.3,ti:"Passeio pelo Jordaan + tarte de maçã",d:"Canais pequeninos, Noordermarkt e a famosa tarte da Winkel 43.",c:"doce",p:["jordaan","noordermarkt","winkel"]},
   {t:"17:45",h:17.75,end:19,ti:"🎟️ Casa de Anne Frank",d:"MARCADO. Chegar às 17:30. Visita de ~1h. Depois, espreitar a Westerkerk ao lado.",c:"ver",p:["anne","wester"],fixed:1},
