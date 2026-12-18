@@ -214,7 +214,7 @@ footer b{color:#fff;font-family:Fraunces,serif;font-size:1.2rem}
       <div class="ico">🎟️</div><h3>Já marcado</h3>
       <p><strong>Sáb 19 · 18:45</strong> Madame Tussauds (Dam)</p>
       <p><strong>Sáb 19 · ~20:15</strong> Jantar no La Piazza (Dam)</p>
-      <p><strong>Seg 21 · 09:45</strong> Museu Van Gogh</p>
+      <p><strong>Dom 20 · 09:45</strong> Museu Van Gogh</p>
       <p><strong>Seg 21 · 17:45</strong> Casa de Anne Frank</p>
       <p><strong>Seg 21 · 20:30</strong> Jantar no The Siren (Rokin 83)</p>
       <p>Chegar 10–15 min antes aos museus. Mochilas grandes não entram.</p>
@@ -327,6 +327,7 @@ const P = {
   bakers:{n:"Bakers & Roasters",cat:"comer",ll:[52.3570,4.8905],d:"Brunch muito bom em De Pijp. €€",q:"Bakers and Roasters De Pijp"},
   siren:{n:"The Siren",cat:"comer",ll:[52.3690,4.8925],d:"Seg 21 · 20:30 (marcado). Rokin 83, cozinha mediterrânica.",q:"The Siren Rokin 83"},
   tussauds:{n:"Madame Tussauds",cat:"ver",ll:[52.3727,4.8930],d:"Sáb 19 · 18:45 (marcado). Na Praça Dam.",q:"Madame Tussauds Amsterdam"},
+  xmas:{n:"Christmas Village (Museumplein)",cat:"doce",ll:[52.3577,4.8826],d:"Mercado de Natal, 3–27 dez, 12h–21h, entrada grátis. Confirmar horários.",q:"Christmas Village Museumplein Amsterdam",e:"🎄"},
   piazza:{n:"La Piazza",cat:"comer",ll:[52.3734,4.8907],d:"Sáb 19 · jantar marcado. Italiano junto à Praça Dam (Paleisstraat).",q:"La Piazza Paleisstraat Amsterdam"},
   mcd:{n:"McDonald's Muntplein",cat:"comer",ll:[52.3670,4.8933],d:"Sáb 19 · almoço rápido, ao lado do hotel.",q:"McDonald's Muntplein Amsterdam"},
   seafood:{n:"The Seafood Bar",cat:"comer",ll:[52.3683,4.8885],d:"Peixe e marisco no Spui. €€€",q:"The Seafood Bar Spui"},
@@ -351,20 +352,20 @@ const DAYS = [
   {t:"18:45",h:18.75,end:20.1,ti:"🎟️ Madame Tussauds",d:"MARCADO. Fica na própria Praça Dam. Visita de ~1h a 1h15.",c:"ver",p:["tussauds"],fixed:1},
   {t:"20:15",h:20.25,end:22,ti:"🍽️ Jantar no La Piazza",d:"MARCADO. Italiano a 2 min a pé do Madame Tussauds. Depois, 10 min a pé até ao hotel.",c:"comer",p:["piazza"],fixed:1}
  ]},
- {id:"d2",date:"2026-12-20",short:"Dom 20",title:"Domingo · Rijksmuseum e tarde de compras",sub:"Arte de manhã, compras à tarde, barco das luzes e o momento brownie.",ev:[
-  {t:"08:30",h:8.5,end:9.5,ti:"Pequeno-almoço no hotel",d:"Incluído — aproveitar bem.",c:"base",p:["hotel"]},
-  {t:"09:45",h:9.75,end:12.5,ti:"Rijksmuseum",d:"20 min a pé (ou tram 2/12). A Ronda da Noite e os Vermeer. O Van Gogh fica para segunda. Fotos no letreiro I amsterdam.",c:"ver",p:["rijks"]},
-  {t:"12:45",h:12.75,end:14,ti:"Almoço perto dos museus",d:"Escolham:",c:"comer",opts:["loetje","foodhallen"]},
-  {t:"14:00",h:14,end:18,ti:"🛍️ TARDE DE COMPRAS",d:"Ao domingo as lojas do centro abrem a partir das 12h. Começar nas 9 Straatjes (lojas giras), seguir pela Kalverstraat e Magna Plaza e acabar no Bijenkorf decorado para o Natal.",c:"compras",p:["straatjes","kalver","magna","bijenkorf"],fixed:1},
+ {id:"d2",date:"2026-12-20",short:"Dom 20",title:"Domingo · Van Gogh e tarde de compras",sub:"Van Gogh de manhã, mercado de Natal, compras à tarde, barco das luzes e o momento brownie.",ev:[
+  {t:"08:15",h:8.25,end:9.1,ti:"Pequeno-almoço no hotel",d:"Sair às 9:15 para o Van Gogh (20 min a pé ou tram 2/12).",c:"base",p:["hotel"]},
+  {t:"09:45",h:9.75,end:11.75,ti:"🎟️ Museu Van Gogh",d:"MARCADO. Chegar às 9:30 com os bilhetes no telemóvel. Visita de ~1h30 a 2h. Fotos no letreiro I amsterdam à saída.",c:"ver",p:["vangogh"],fixed:1},
+  {t:"12:00",h:12,end:13.5,ti:"Almoço no Museumplein",d:"O mercado de Natal abre ao meio-dia mesmo ali ao lado. Escolham:",c:"comer",opts:["xmas","loetje","foodhallen"]},
+  {t:"13:45",h:13.75,end:18,ti:"🛍️ TARDE DE COMPRAS",d:"Ao domingo as lojas do centro abrem a partir das 12h. Começar nas 9 Straatjes (lojas giras), seguir pela Kalverstraat e Magna Plaza e acabar no Bijenkorf decorado para o Natal.",c:"compras",p:["straatjes","kalver","magna","bijenkorf"],fixed:1},
   {t:"16:30",h:16.5,end:17,ti:"Pausa para bolacha",d:"Van Stapele fica no caminho — a fila anda depressa.",c:"doce",p:["stapele"]},
   {t:"18:15",h:18.25,end:19.6,ti:"Cruzeiro do Amsterdam Light Festival",d:"Barco de 75 min pelos canais iluminados. Reservar online antes (há várias empresas).",c:"ver",p:["light"]},
   {t:"19:45",h:19.75,end:21.25,ti:"Jantar",d:"Escolham (reservar!):",c:"comer",opts:["sampurna","moeders","haesje"]},
   {t:"21:30",h:21.5,end:23.5,ti:"🍫 Momento brownie (quem quiser)",d:"Coffeeshop perto do hotel. Ver as regras de ouro mais abaixo. Os outros: chocolate quente e passeio na Rembrandtplein.",c:"brownie",p:["dampkring","rembrandt"],fixed:1}
  ]},
- {id:"d3",date:"2026-12-21",short:"Seg 21",title:"Segunda · Van Gogh, Jordaan e Anne Frank",sub:"Van Gogh de manhã, Anne Frank ao fim da tarde e jantar no The Siren.",ev:[
-  {t:"08:15",h:8.25,end:9.1,ti:"Pequeno-almoço no hotel",d:"Sair às 9:15 para o Van Gogh (20 min a pé ou tram 2/12).",c:"base",p:["hotel"]},
-  {t:"09:45",h:9.75,end:11.75,ti:"🎟️ Museu Van Gogh",d:"MARCADO. Chegar às 9:30 com os bilhetes no telemóvel. Visita de ~1h30 a 2h.",c:"ver",p:["vangogh"],fixed:1},
-  {t:"12:00",h:12,end:12.75,ti:"De Pijp e Mercado Albert Cuyp",d:"15 min a pé do museu. Comer um stroopwafel quente feito na hora, queijos, bancas de tudo.",c:"compras",p:["cuyp"]},
+ {id:"d3",date:"2026-12-21",short:"Seg 21",title:"Segunda · Mercados, Jordaan e Anne Frank",sub:"Rijksmuseum ou mercado de manhã, Anne Frank ao fim da tarde e jantar no The Siren.",ev:[
+  {t:"08:30",h:8.5,end:9.5,ti:"Pequeno-almoço no hotel",d:"Hoje dá para ir com calma.",c:"base",p:["hotel"]},
+  {t:"09:45",h:9.75,end:11.75,ti:"Rijksmuseum (opcional)",d:"A Ronda da Noite e os Vermeer, ao lado do Van Gogh. Comprar bilhete online. Quem não quiser pode dormir mais e ir direto ao mercado.",c:"ver",p:["rijks"]},
+  {t:"12:00",h:12,end:12.75,ti:"De Pijp e Mercado Albert Cuyp",d:"15 min a pé do Museumplein. Comer um stroopwafel quente feito na hora, queijos, bancas de tudo.",c:"compras",p:["cuyp"]},
   {t:"12:45",h:12.75,end:13.75,ti:"Almoço em De Pijp",d:"Escolham:",c:"comer",opts:["bakers","cuyp"]},
   {t:"14:15",h:14.25,end:15.5,ti:"Ferry para Noord + A'DAM Lookout",d:"Ferry grátis atrás da Centraal (5 min). Vista de 360° e o baloiço sobre o vazio para os corajosos.",c:"ver",p:["centraal","lookout"]},
   {t:"15:45",h:15.75,end:17.3,ti:"Passeio pelo Jordaan + tarte de maçã",d:"Canais pequeninos, Noordermarkt e a famosa tarte da Winkel 43.",c:"doce",p:["jordaan","noordermarkt","winkel"]},
