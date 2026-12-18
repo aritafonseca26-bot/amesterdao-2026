@@ -215,6 +215,7 @@ footer b{color:#fff;font-family:Fraunces,serif;font-size:1.2rem}
       <p><strong>Sáb 19 · 18:45</strong> Madame Tussauds (Dam)</p>
       <p><strong>Sáb 19 · ~20:15</strong> Jantar no La Piazza (Dam)</p>
       <p><strong>Dom 20 · 09:45</strong> Museu Van Gogh</p>
+      <p><strong>Dom 20 · 20:30</strong> Jantar no Chez van Rijn (Rembrandtplein)</p>
       <p><strong>Seg 21 · 17:45</strong> Casa de Anne Frank</p>
       <p><strong>Seg 21 · 20:30</strong> Jantar no The Siren (Rokin 83)</p>
       <p>Chegar 10–15 min antes aos museus. Mochilas grandes não entram.</p>
@@ -328,6 +329,7 @@ const P = {
   siren:{n:"The Siren",cat:"comer",ll:[52.3690,4.8925],d:"Seg 21 · 20:30 (marcado). Rokin 83, cozinha mediterrânica.",q:"The Siren Rokin 83"},
   tussauds:{n:"Madame Tussauds",cat:"ver",ll:[52.3727,4.8930],d:"Sáb 19 · 18:45 (marcado). Na Praça Dam.",q:"Madame Tussauds Amsterdam"},
   xmas:{n:"Christmas Village (Museumplein)",cat:"doce",ll:[52.3577,4.8826],d:"Mercado de Natal, 3–27 dez, 12h–21h, entrada grátis. Confirmar horários.",q:"Christmas Village Museumplein Amsterdam",e:"🎄"},
+  vanrijn:{n:"Chez van Rijn",cat:"comer",ll:[52.3663,4.8968],d:"Dom 20 · 20:30 (marcado). Rembrandtplein 17.",q:"Chez van Rijn Rembrandtplein 17"},
   piazza:{n:"La Piazza",cat:"comer",ll:[52.3734,4.8907],d:"Sáb 19 · jantar marcado. Italiano junto à Praça Dam (Paleisstraat).",q:"La Piazza Paleisstraat Amsterdam"},
   mcd:{n:"McDonald's Muntplein",cat:"comer",ll:[52.3670,4.8933],d:"Sáb 19 · almoço rápido, ao lado do hotel.",q:"McDonald's Muntplein Amsterdam"},
   seafood:{n:"The Seafood Bar",cat:"comer",ll:[52.3683,4.8885],d:"Peixe e marisco no Spui. €€€",q:"The Seafood Bar Spui"},
@@ -359,8 +361,9 @@ const DAYS = [
   {t:"13:45",h:13.75,end:18,ti:"🛍️ TARDE DE COMPRAS",d:"Ao domingo as lojas do centro abrem a partir das 12h. Começar nas 9 Straatjes (lojas giras), seguir pela Kalverstraat e Magna Plaza e acabar no Bijenkorf decorado para o Natal.",c:"compras",p:["straatjes","kalver","magna","bijenkorf"],fixed:1},
   {t:"16:30",h:16.5,end:17,ti:"Pausa para bolacha",d:"Van Stapele fica no caminho — a fila anda depressa.",c:"doce",p:["stapele"]},
   {t:"18:15",h:18.25,end:19.6,ti:"Cruzeiro do Amsterdam Light Festival",d:"Barco de 75 min pelos canais iluminados. Reservar online antes (há várias empresas).",c:"ver",p:["light"]},
-  {t:"19:45",h:19.75,end:21.25,ti:"Jantar",d:"Escolham (reservar!):",c:"comer",opts:["sampurna","moeders","haesje"]},
-  {t:"21:30",h:21.5,end:23.5,ti:"🍫 Momento brownie (quem quiser)",d:"Coffeeshop perto do hotel. Ver as regras de ouro mais abaixo. Os outros: chocolate quente e passeio na Rembrandtplein.",c:"brownie",p:["dampkring","rembrandt"],fixed:1}
+  {t:"19:45",h:19.75,end:20.4,ti:"Passar pelo hotel",d:"Pousar os sacos das compras e trocar de roupa. O restaurante fica a 5 min a pé.",c:"base",p:["hotel"]},
+  {t:"20:30",h:20.5,end:22.25,ti:"🍽️ Jantar no Chez van Rijn",d:"MARCADO. Na Rembrandtplein, a 5 min a pé do hotel.",c:"comer",p:["vanrijn"],fixed:1},
+  {t:"22:30",h:22.5,end:24,ti:"🍫 Momento brownie (quem quiser)",d:"Coffeeshop perto do hotel. Ver as regras de ouro mais abaixo. Os outros: chocolate quente e passeio na Rembrandtplein.",c:"brownie",p:["dampkring","rembrandt"],fixed:1}
  ]},
  {id:"d3",date:"2026-12-21",short:"Seg 21",title:"Segunda · Mercados, Jordaan e Anne Frank",sub:"Rijksmuseum ou mercado de manhã, Anne Frank ao fim da tarde e jantar no The Siren.",ev:[
   {t:"08:30",h:8.5,end:9.5,ti:"Pequeno-almoço no hotel",d:"Hoje dá para ir com calma.",c:"base",p:["hotel"]},
