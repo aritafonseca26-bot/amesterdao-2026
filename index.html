@@ -423,7 +423,6 @@ function renderDay(){
   const total = d.ev.length, n = d.ev.filter((e,i)=>done[d.id+i]).length;
   let html = `<div class="dayhead"><div><h3>${d.title}</h3><p>${d.sub}</p></div>
     <div class="progress"><div class="bar"><i style="width:${n/total*100}%"></i></div><small>${n} de ${total} feitos</small></div></div><div class="timeline">`;
-  if(d.id==="d3") html = html.replace('<div class="timeline">','<a href="opcoes-21.html" style="display:flex;gap:12px;align-items:center;text-decoration:none;background:linear-gradient(135deg,#f2711c,#ffb36b);color:#fff;border-radius:16px;padding:14px 18px;margin:0 0 18px;font-weight:700"><span style="font-size:1.6rem">📸</span><span>Este dia ainda está em aberto: vejam as 5 alternativas com fotos e escolham →</span></a><div class="timeline">');
   d.ev.forEach((e,i)=>{
     const k=d.id+i, col=CAT[e.c].c, isNow = now.date===d.date && now.h>=e.h && now.h<e.end;
     let tags = (e.p||[]).map(id=>`<a class="tag" target="_blank" rel="noopener" href="${maps(P[id].q)}">📍 ${P[id].n}</a>`).join("");
