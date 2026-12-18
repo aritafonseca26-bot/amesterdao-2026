@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segunda, 21 · Opções para o dia</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14213d;--muted:#5d6375;--cream:#fbf6ee;--paper:#fffdf9;--line:#e9e1d3;--orange:#f2711c;--red:#c8102e;--green:#2f8f5b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--cream);color:#1b1b1f;line-height:1.55}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.1;color:var(--navy)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(180deg,#0d1730,#2b3d66);color:#fff;padding:40px 0 34px}
+header h1{color:#fff;font-size:clamp(2rem,6vw,3.4rem)}
+header a{color:#ffb36b;font-weight:600;text-decoration:none}
+header p{opacity:.85;max-width:640px}
+.fixed{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fixed span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 14px;font-size:.9rem}
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0}
+.jump a{text-decoration:none;font-weight:600;font-size:.9rem;background:var(--paper);border:2px solid var(--line);border-radius:99px;padding:7px 14px;color:var(--navy)}
+.jump a:hover{border-color:var(--orange)}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(20,33,61,.08);margin:0 0 28px;overflow:hidden;scroll-margin-top:16px}
+.plan.picked{outline:4px solid var(--orange)}
+.photos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:170px 170px;gap:4px;background:#ddd}
+.photos figure{margin:0;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center}
+.photos figure:first-child{grid-row:1/3}
+.photos img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s}
+.photos img.ok{opacity:1}
+.photos .ph{position:absolute;font-size:3rem;opacity:.9}
+.photos img.ok + .ph{display:none}
+.photos figcaption{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:99px}
+@media(max-width:640px){.photos{grid-template-columns:1fr 1fr;grid-template-rows:200px 120px}.photos figure:first-child{grid-row:auto;grid-column:1/3}}
+.body{padding:22px 24px 24px}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.top h2{font-size:1.7rem}
+.top .vibe{color:var(--muted);margin:6px 0 0}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.badge{font-size:.78rem;font-weight:600;background:#f1ebe0;color:var(--navy);padding:4px 10px;border-radius:99px}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:18px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+ol.tl{list-style:none;margin:0;padding:0}
+ol.tl li{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+ol.tl li:last-child{border:0}
+ol.tl b{min-width:50px;color:var(--orange);font-variant-numeric:tabular-nums}
+ol.tl li.fx b{color:var(--red)}
+ol.tl li.fx span{font-weight:700}
+.side h3{font-size:1.05rem;margin:0 0 6px}
+.side ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:.93rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{cursor:pointer;font:inherit;font-weight:700;border:0;border-radius:99px;padding:11px 18px;background:var(--navy);color:#fff;text-decoration:none;font-size:.92rem}
+.btn.ghost{background:#f1ebe0;color:var(--navy)}
+.plan.picked .btn.pick{background:var(--green)}
+footer{text-align:center;color:var(--muted);padding:20px 20px 50px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="./#roteiro">← Voltar ao roteiro</a>
+  <h1 style="margin-top:14px">Segunda, 21 de dezembro<br>escolham o plano</h1>
+  <p>Cinco ideias diferentes para a manhã e o início da tarde. Todas acabam no Jordaan a tempo das duas reservas:</p>
+  <div class="fixed"><span>🎟️ 17:45 Casa de Anne Frank</span><span>🍽️ 20:30 The Siren</span></div>
+</div></header>
+
+<main class="wrap">
+  <div class="jump" id="jump"></div>
+  <div id="plans"></div>
+</main>
+<footer>Toquem em “Quero este” e digam no grupo qual preferem. 🌷</footer>
+
+<script>
+const PLANS=[
+ {id:"zaanse",emoji:"🌬️",t:"Moinhos, queijo e tamancos",vibe:"Escapadinha ao postal clássico da Holanda, a 17 minutos de comboio.",c1:"#2b6cb0",c2:"#8ec5ff",
+  badges:["🚆 Meio dia fora","💶 Grátis entrar (paga-se só alguns moinhos)","👨‍👩‍👧 Bom para todos"],
+  photos:[["Zaanse_Schans","Zaanse Schans"],["Windmill","Moinhos"],["Clog","Tamancos"]],
+  tl:[["08:30","Pequeno-almoço no hotel"],["09:30","Comboio Centraal → Zaandijk Zaanse Schans (17 min)"],["10:00","Moinhos, fábrica de tamancos, prova de queijos e loja de chocolate"],["12:30","Almoço por lá (panquecas ou sandes)"],["14:00","Comboio de volta"],["15:00","Passeio pelo Jordaan e tarte de maçã na Winkel 43"],["17:45","Casa de Anne Frank",1],["20:30","Jantar no The Siren",1]],
+  pros:["O lado “Holanda de postal” que ainda não está no roteiro","Fotografias incríveis, mesmo com céu cinzento"],
+  cons:["No inverno alguns moinhos só abrem ao fim de semana — confirmar","Pode estar frio e com vento"],
+  maps:"Zaanse Schans"},
+ {id:"haarlem",emoji:"⛪",t:"Haarlem, a irmã mais calma",vibe:"Cidade bonita e sem confusão, ótima para compras e cafés.",c1:"#7b4fc9",c2:"#d6b8ff",
+  badges:["🚆 15 min de comboio","🛍️ Lojas giras","☕ Ritmo tranquilo"],
+  photos:[["Haarlem","Haarlem"],["Grote_Kerk,_Haarlem","Grote Kerk"],["Grote_Markt,_Haarlem","Grote Markt"]],
+  tl:[["08:30","Pequeno-almoço no hotel"],["09:45","Comboio Centraal → Haarlem (15 min)"],["10:15","Grote Markt e Grote Kerk (a catedral com o órgão de Mozart)"],["11:30","Compras nas ruas Grote Houtstraat e Kleine Houtstraat"],["13:00","Almoço numa esplanada aquecida da Grote Markt"],["14:45","Comboio de volta"],["15:30","Passeio pelo Jordaan e tarte de maçã na Winkel 43"],["17:45","Casa de Anne Frank",1],["20:30","Jantar no The Siren",1]],
+  pros:["Muito mais calma que Amesterdão","Outra ronda de compras, em lojas diferentes"],
+  cons:["É “mais uma cidade” — menos efeito uau que os moinhos"],
+  maps:"Grote Markt Haarlem"},
+ {id:"noord",emoji:"🎨",t:"Amesterdão alternativa (Noord)",vibe:"Ferries grátis, arte de rua, gruas e o miradouro com baloiço.",c1:"#f2711c",c2:"#ffd0a3",
+  badges:["⛴️ Ferries grátis","📸 Arte de rua","🎢 Baloiço no 20.º andar"],
+  photos:[["NDSM","NDSM"],["A'DAM_Tower","A'DAM Lookout"],["Amsterdam-Noord","Noord"]],
+  tl:[["08:30","Pequeno-almoço no hotel"],["10:00","Ferry grátis atrás da Centraal → NDSM (15 min)"],["10:30","Estaleiro NDSM: arte de rua, contentores e gruas"],["12:15","Almoço no Pllek, à beira do rio, com lareira"],["13:45","Ferry de volta e A'DAM Lookout (vista 360° e baloiço)"],["15:30","Passeio pelo Jordaan e tarte de maçã na Winkel 43"],["17:45","Casa de Anne Frank",1],["20:30","Jantar no The Siren",1]],
+  pros:["Lado da cidade que pouca gente vê","Ferries são uma experiência e não custam nada"],
+  cons:["Em dia de chuva forte perde graça"],
+  maps:"NDSM Amsterdam"},
+ {id:"heineken",emoji:"🍺",t:"Cerveja, mercado e barco",vibe:"Heineken Experience, bancas do Albert Cuyp e os canais vistos da água, de dia.",c1:"#2f8f5b",c2:"#a7e3c1",
+  badges:["🚶 Tudo a pé","🌧️ Bom se chover","🍻 Inclui 2 cervejas"],
+  photos:[["Heineken_Experience","Heineken Experience"],["Albert_Cuyp_Market","Albert Cuyp"],["Canals_of_Amsterdam","Canais"]],
+  tl:[["08:30","Pequeno-almoço no hotel"],["10:00","Heineken Experience (bilhete online com hora)"],["12:00","Mercado Albert Cuyp: stroopwafel quente, queijos e petiscos"],["13:00","Almoço em De Pijp"],["14:30","Passeio de barco de 1h pelos canais, de dia"],["15:45","Passeio pelo Jordaan e tarte de maçã na Winkel 43"],["17:45","Casa de Anne Frank",1],["20:30","Jantar no The Siren",1]],
+  pros:["Divertido e interativo","Funciona com qualquer tempo"],
+  cons:["Mais turístico","Menores não bebem (há refrigerante)"],
+  maps:"Heineken Experience"},
+ {id:"antiga",emoji:"🕯️",t:"A Amesterdão antiga e escondida",vibe:"Uma igreja secreta num sótão, a cidade medieval e almoço na Chinatown.",c1:"#c8102e",c2:"#ffb3c0",
+  badges:["🚶 Tudo a pé","🏛️ História","🥟 Chinatown"],
+  photos:[["Our_Lord_in_the_Attic","Igreja no sótão"],["Waag_(Amsterdam)","De Waag"],["Nieuwmarkt","Nieuwmarkt"]],
+  tl:[["08:30","Pequeno-almoço no hotel"],["10:00","Museu Ons' Lieve Heer op Solder — uma igreja inteira escondida num sótão"],["11:30","Passeio pelo bairro antigo e Oudekerk (a igreja mais antiga da cidade)"],["12:30","Almoço na Chinatown (Zeedijk) ou na Nieuwmarkt"],["14:00","Prova de licores no Wynand Fockink, junto à Dam"],["15:00","Passeio pelo Jordaan e tarte de maçã na Winkel 43"],["17:45","Casa de Anne Frank",1],["20:30","Jantar no The Siren",1]],
+  pros:["Muito bom para quem gosta de história","Combina bem com a Anne Frank"],
+  cons:["Passa pela zona do Red Light (de dia é tranquila)"],
+  maps:"Our Lord in the Attic Amsterdam"}
+];
+const LSK="ams26_plan21";
+let pick=null;try{pick=localStorage.getItem(LSK)}catch(e){}
+const gimg=q=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q+" Amsterdam");
+const gmap=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+document.getElementById("jump").innerHTML=PLANS.map((p,i)=>`<a href="#${p.id}">${p.emoji} ${i+1}. ${p.t}</a>`).join("");
+document.getElementById("plans").innerHTML=PLANS.map((p,i)=>`
+<article class="plan ${pick===p.id?"picked":""}" id="${p.id}" style="--c1:${p.c1};--c2:${p.c2}">
+  <div class="photos">${p.photos.map(([w,l])=>`<figure><img alt="${l}" data-wiki="${w}"><span class="ph">${p.emoji}</span><figcaption>${l}</figcaption></figure>`).join("")}</div>
+  <div class="body">
+    <div class="top"><div><h2>${p.emoji} ${i+1}. ${p.t}</h2><p class="vibe">${p.vibe}</p><div class="badges">${p.badges.map(b=>`<span class="badge">${b}</span>`).join("")}</div></div></div>
+    <div class="cols">
+      <ol class="tl">${p.tl.map(([h,t,f])=>`<li class="${f?"fx":""}"><b>${h}</b><span>${f?"🎟️ ":""}${t}</span></li>`).join("")}</ol>
+      <div class="side">
+        <h3>👍 Porque sim</h3><ul>${p.pros.map(x=>`<li>${x}</li>`).join("")}</ul>
+        <h3>👎 Atenção</h3><ul>${p.cons.map(x=>`<li>${x}</li>`).join("")}</ul>
+        <div class="actions">
+          <button class="btn pick" data-id="${p.id}">${pick===p.id?"✅ Escolhido":"Quero este"}</button>
+          <a class="btn ghost" target="_blank" rel="noopener" href="${gimg(p.photos[0][1])}">Mais fotos ↗</a>
+          <a class="btn ghost" target="_blank" rel="noopener" href="${gmap(p.maps)}">Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>`).join("");
+document.querySelectorAll(".btn.pick").forEach(b=>b.onclick=()=>{
+  pick=pick===b.dataset.id?null:b.dataset.id;try{pick?localStorage.setItem(LSK,pick):localStorage.removeItem(LSK)}catch(e){}
+  document.querySelectorAll(".plan").forEach(p=>{const on=p.id===pick;p.classList.toggle("picked",on);p.querySelector(".btn.pick").textContent=on?"✅ Escolhido":"Quero este";});
+});
+/* fotos reais da Wikipédia (com recurso ao emoji se falhar) */
+document.querySelectorAll("img[data-wiki]").forEach(async img=>{
+  const w=img.dataset.wiki;
+  for(const lang of ["en","nl"]){
+    try{
+      const r=await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(w)}`);
+      if(!r.ok) continue;
+      const j=await r.json(), src=(j.originalimage&&j.thumbnail)?j.thumbnail.source.replace(/\/\d+px-/,"/800px-"):(j.thumbnail&&j.thumbnail.source);
+      if(src){img.onload=()=>img.classList.add("ok");img.onerror=()=>{if(j.thumbnail){img.onerror=null;img.src=j.thumbnail.source}};img.src=src;return;}
+    }catch(e){}
+  }
+});
+</script>
+</body>
+</html>
